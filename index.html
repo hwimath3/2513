@@ -3,588 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>극한 유리화 변형문제 퀴즈</title>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <title>극한의 유리화: p와 q 계산</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .header {
-            text-align: center;
-            color: white;
-            margin-bottom: 30px;
-        }
-
-        .header h1 {
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
-
-        .header p {
-            opacity: 0.9;
-        }
-
-        .progress-container {
-            background: rgba(255,255,255,0.2);
-            border-radius: 10px;
-            height: 20px;
-            margin-bottom: 20px;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, #00c6ff, #0072ff);
-            border-radius: 10px;
-            transition: width 0.5s ease;
-            width: 0%;
-        }
-
-        .progress-text {
-            color: white;
-            text-align: center;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
-
-        .quiz-card {
-            background: white;
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            margin-bottom: 20px;
-        }
-
-        .step-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-        }
-
-        .difficulty {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            margin-left: 10px;
-        }
-
-        .difficulty.easy { background: #d4edda; color: #155724; }
-        .difficulty.medium { background: #fff3cd; color: #856404; }
-        .difficulty.hard { background: #f8d7da; color: #721c24; }
-
-        .question {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #333;
-            margin-bottom: 25px;
-        }
-
-        .options {
-            display: grid;
-            gap: 12px;
-        }
-
-        .option {
-            padding: 15px 20px;
-            border: 2px solid #e0e0e0;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-        }
-
-        .option:hover {
-            border-color: #667eea;
-            background: #f8f9ff;
-        }
-
-        .option.selected {
-            border-color: #667eea;
-            background: #f0f3ff;
-        }
-
-        .option.correct {
-            border-color: #28a745;
-            background: #d4edda;
-        }
-
-        .option.incorrect {
-            border-color: #dc3545;
-            background: #f8d7da;
-        }
-
-        .option-label {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: #e0e0e0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 15px;
-            font-weight: bold;
-            color: #666;
-        }
-
-        .option.selected .option-label {
-            background: #667eea;
-            color: white;
-        }
-
-        .option.correct .option-label {
-            background: #28a745;
-            color: white;
-        }
-
-        .option.incorrect .option-label {
-            background: #dc3545;
-            color: white;
-        }
-
-        .btn {
-            padding: 15px 40px;
-            border: none;
-            border-radius: 30px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 20px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-primary:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .explanation {
-            margin-top: 20px;
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 12px;
-            border-left: 4px solid #667eea;
-            display: none;
-        }
-
-        .explanation.show {
-            display: block;
-        }
-
-        .explanation h4 {
-            color: #667eea;
-            margin-bottom: 10px;
-        }
-
-        .result-card {
-            text-align: center;
-            padding: 40px;
-        }
-
-        .result-score {
-            font-size: 4rem;
-            font-weight: bold;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .result-message {
-            font-size: 1.5rem;
-            margin: 20px 0;
-            color: #333;
-        }
-
-        .result-details {
-            color: #666;
-            margin-bottom: 30px;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .hint-box {
-            background: #fff3cd;
-            border: 1px solid #ffc107;
-            border-radius: 10px;
-            padding: 15px;
-            margin-top: 15px;
-            font-size: 0.9rem;
-        }
-
-        .hint-box strong {
-            color: #856404;
-        }
-
-        .original-problem {
-            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 30px;
-        }
-
-        .original-problem h3 {
-            color: #333;
-            margin-bottom: 15px;
-        }
-
-        .original-problem .problem-content {
-            background: white;
-            padding: 15px;
-            border-radius: 10px;
-            line-height: 1.8;
-        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .math-display { font-size: 1.1rem; margin: 1.5rem 0; padding: 1.2rem; background-color: #ffffff; border-left: 4px solid #3b82f6; border-radius: 0.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); overflow-x: auto; }
+        .concept-box { background-color: #eff6ff; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid #dbeafe; }
+        .option-label { transition: all 0.2s; cursor: pointer; display: block; }
+        .option-label:hover { background-color: #eff6ff; transform: translateY(-2px); border-color: #3b82f6; }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        button:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
     </style>
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>극한 유리화 변형문제 퀴즈</h1>
-            <p>원본 문제를 기반으로 한 10단계 변형문제</p>
+<body class="p-4 sm:p-8 md:p-12 text-slate-800">
+    <div id="app" class="max-w-4xl mx-auto bg-white shadow-2xl rounded-3xl p-6 sm:p-10 border border-slate-100">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-center text-slate-900 mb-2">극한의 유리화</h1>
+        <p class="text-center text-slate-500 mb-8">p와 q 계산 마스터 10단계</p>
+
+        <div id="page-study" class="page active">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-b pb-2">핵심 원리</h2>
+            <div class="concept-box">
+                <h3 class="text-xl font-bold text-blue-600 mb-3">유리화 기법</h3>
+                <p class="text-slate-700 mb-2">$\frac{1-\sqrt{A}}{B}$ 형태: 분자, 분모에 $1+\sqrt{A}$를 곱합니다.</p>
+                <div class="math-display">$$ \frac{1-\sqrt{A}}{B} = \frac{(1-\sqrt{A})(1+\sqrt{A})}{B(1+\sqrt{A})} = \frac{1-A}{B(1+\sqrt{A})} $$</div>
+            </div>
+            <div class="concept-box bg-amber-50 border-amber-200">
+                <h3 class="text-xl font-bold text-amber-600 mb-3">오늘의 문제</h3>
+                <p class="text-slate-700">$\displaystyle\lim_{x \to 3} \frac{1 - \sqrt{x-2}}{x-3} = p$, $\displaystyle\lim_{x \to \infty} \left( \sqrt{x^2 + 2x} - x \right) = q$</p>
+                <div class="math-display border-amber-400">$$ 2p + q \text{ 의 값은?} $$</div>
+            </div>
+            <div class="mt-8 mb-4">
+                <label for="username-input" class="block text-sm font-medium text-slate-600 mb-1">학생 이름</label>
+                <input type="text" id="username-input" placeholder="이름을 입력하세요" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition shadow-sm outline-none">
+            </div>
+            <button onclick="startQuiz()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl mt-2 transition duration-300 shadow-lg transform hover:scale-[1.01]">문제 풀이 시작하기</button>
         </div>
 
-        <div class="original-problem">
-            <h3>원본 문제 (13번)</h3>
-            <div class="problem-content">
-                \(\displaystyle \lim_{x \to 3} \frac{1 - \sqrt{x-2}}{x - 3} = p\), \(\displaystyle \lim_{x \to \infty} \left(\sqrt{x^2 + 2x} - x\right) = q\)라 할 때, \(2p + q\)의 값을 구하시오.
-                <div class="hint-box">
-                    <strong>힌트:</strong> p: 유리화 → -1/2, q: 유리화 → 1, 정답: 0
-                </div>
+        <div id="page-quiz" class="page">
+            <div id="quiz-header" class="mb-6">
+                <div class="flex justify-between items-end mb-2"><span class="text-lg font-bold text-blue-700">Step <span id="current-q-number">1</span></span><span class="text-sm text-slate-400">Total 10 Questions</span></div>
+                <div class="w-full bg-slate-100 rounded-full h-2"><div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div></div>
+            </div>
+            <div id="question-area" class="min-h-[250px] p-6 bg-slate-50 rounded-2xl border border-slate-200">
+                <p id="question-text" class="text-xl font-medium text-slate-800 mb-8 leading-relaxed"></p>
+                <div id="options-container" class="space-y-3"></div>
+            </div>
+            <div id="feedback" class="mt-6 p-4 rounded-xl text-white font-semibold hidden"></div>
+            <div class="flex gap-3 mt-8">
+                <button onclick="prevQuestion()" id="prev-btn" class="hidden px-6 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-4 rounded-xl transition shadow-sm">이전</button>
+                <button onclick="submitAnswer()" id="submit-btn" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-xl transition shadow-md">정답 확인</button>
+                <button onclick="nextQuestion()" id="next-btn" class="hidden flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl transition shadow-md">다음 단계</button>
             </div>
         </div>
 
-        <div class="progress-text">문제 <span id="currentStep">1</span> / 10</div>
-        <div class="progress-container">
-            <div class="progress-bar" id="progressBar"></div>
-        </div>
-
-        <div id="quizContainer" class="quiz-card">
-            <!-- Quiz content will be dynamically loaded -->
-        </div>
-
-        <div id="resultContainer" class="quiz-card result-card hidden">
-            <div class="result-score"><span id="score">0</span>/10</div>
-            <div class="result-message" id="resultMessage">수고하셨습니다!</div>
-            <div class="result-details" id="resultDetails"></div>
-            <button class="btn btn-primary" onclick="restartQuiz()">다시 풀기</button>
+        <div id="page-results" class="page text-center p-8">
+            <div class="mb-6 text-6xl animate-pulse">🏆</div>
+            <h2 class="text-3xl font-extrabold text-slate-800 mb-2">학습 완료!</h2>
+            <div class="text-7xl font-black text-blue-600 my-8"><span id="final-score">0</span><span class="text-3xl text-slate-400">/10</span></div>
+            <div id="upload-status" class="text-sm text-slate-500 mb-8 h-6 font-medium">결과 저장 중...</div>
+            <button onclick="window.location.reload()" class="bg-white border-2 border-slate-900 text-slate-900 hover:bg-slate-50 font-bold py-3 px-8 rounded-xl transition shadow-sm">다시 도전하기</button>
         </div>
     </div>
 
     <script>
-        const quizData = [
-            {
-                step: 1,
-                difficulty: "easy",
-                question: `\\(\\displaystyle \\lim_{x \\to 4} \\frac{1 - \\sqrt{x-3}}{x - 4}\\)의 값을 구하시오.`,
-                options: [
-                    `\\(-\\frac{1}{2}\\)`,
-                    `\\(\\frac{1}{2}\\)`,
-                    `\\(-1\\)`,
-                    `\\(1\\)`
-                ],
-                answer: 0,
-                explanation: `분자를 유리화합니다.<br><br>
-                \\(\\displaystyle \\lim_{x \\to 4} \\frac{1 - \\sqrt{x-3}}{x - 4} \\cdot \\frac{1 + \\sqrt{x-3}}{1 + \\sqrt{x-3}}\\)<br><br>
-                \\(= \\displaystyle \\lim_{x \\to 4} \\frac{1 - (x-3)}{(x-4)(1 + \\sqrt{x-3})}\\)<br><br>
-                \\(= \\displaystyle \\lim_{x \\to 4} \\frac{-(x-4)}{(x-4)(1 + \\sqrt{x-3})}\\)<br><br>
-                \\(= \\displaystyle \\lim_{x \\to 4} \\frac{-1}{1 + \\sqrt{x-3}} = \\frac{-1}{1+1} = -\\frac{1}{2}\\)`
-            },
-            {
-                step: 2,
-                difficulty: "easy",
-                question: `\\(\\displaystyle \\lim_{x \\to \\infty} \\left(\\sqrt{x^2 + 4x} - x\\right)\\)의 값을 구하시오.`,
-                options: [
-                    `\\(1\\)`,
-                    `\\(2\\)`,
-                    `\\(4\\)`,
-                    `\\(0\\)`
-                ],
-                answer: 1,
-                explanation: `분자를 유리화합니다.<br><br>
-                \\(\\displaystyle \\lim_{x \\to \\infty} \\frac{(\\sqrt{x^2 + 4x} - x)(\\sqrt{x^2 + 4x} + x)}{\\sqrt{x^2 + 4x} + x}\\)<br><br>
-                \\(= \\displaystyle \\lim_{x \\to \\infty} \\frac{x^2 + 4x - x^2}{\\sqrt{x^2 + 4x} + x}\\)<br><br>
-                \\(= \\displaystyle \\lim_{x \\to \\infty} \\frac{4x}{\\sqrt{x^2 + 4x} + x}\\)<br><br>
-                \\(x\\)로 나누면: \\(\\displaystyle \\lim_{x \\to \\infty} \\frac{4}{\\sqrt{1 + \\frac{4}{x}} + 1} = \\frac{4}{2} = 2\\)`
-            },
-            {
-                step: 3,
-                difficulty: "easy",
-                question: `\\(\\displaystyle \\lim_{x \\to 5} \\frac{2 - \\sqrt{x-1}}{x - 5}\\)의 값을 구하시오.`,
-                options: [
-                    `\\(-\\frac{1}{2}\\)`,
-                    `\\(-\\frac{1}{4}\\)`,
-                    `\\(\\frac{1}{4}\\)`,
-                    `\\(\\frac{1}{2}\\)`
-                ],
-                answer: 1,
-                explanation: `분자를 유리화합니다.<br><br>
-                \\(\\displaystyle \\lim_{x \\to 5} \\frac{2 - \\sqrt{x-1}}{x - 5} \\cdot \\frac{2 + \\sqrt{x-1}}{2 + \\sqrt{x-1}}\\)<br><br>
-                \\(= \\displaystyle \\lim_{x \\to 5} \\frac{4 - (x-1)}{(x-5)(2 + \\sqrt{x-1})}\\)<br><br>
-                \\(= \\displaystyle \\lim_{x \\to 5} \\frac{-(x-5)}{(x-5)(2 + \\sqrt{x-1})}\\)<br><br>
-                \\(= \\displaystyle \\lim_{x \\to 5} \\frac{-1}{2 + \\sqrt{x-1}} = \\frac{-1}{2+2} = -\\frac{1}{4}\\)`
-            },
-            {
-                step: 4,
-                difficulty: "medium",
-                question: `\\(\\displaystyle \\lim_{x \\to 2} \\frac{3 - \\sqrt{x+7}}{x - 2}\\)의 값을 구하시오.`,
-                options: [
-                    `\\(-\\frac{1}{6}\\)`,
-                    `\\(-\\frac{1}{3}\\)`,
-                    `\\(\\frac{1}{6}\\)`,
-                    `\\(\\frac{1}{3}\\)`
-                ],
-                answer: 0,
-                explanation: `분자를 유리화합니다.<br><br>
-                \\(\\displaystyle \\lim_{x \\to 2} \\frac{3 - \\sqrt{x+7}}{x - 2} \\cdot \\frac{3 + \\sqrt{x+7}}{3 + \\sqrt{x+7}}\\)<br><br>
-                \\(= \\displaystyle \\lim_{x \\to 2} \\frac{9 - (x+7)}{(x-2)(3 + \\sqrt{x+7})}\\)<br><br>
-                \\(= \\displaystyle \\lim_{x \\to 2} \\frac{-(x-2)}{(x-2)(3 + \\sqrt{x+7})}\\)<br><br>
-                \\(= \\displaystyle \\lim_{x \\to 2} \\frac{-1}{3 + \\sqrt{x+7}} = \\frac{-1}{3+3} = -\\frac{1}{6}\\)`
-            },
-            {
-                step: 5,
-                difficulty: "medium",
-                question: `\\(\\displaystyle \\lim_{x \\to \\infty} \\left(\\sqrt{x^2 + 6x + 1} - x\\right)\\)의 값을 구하시오.`,
-                options: [
-                    `\\(1\\)`,
-                    `\\(2\\)`,
-                    `\\(3\\)`,
-                    `\\(6\\)`
-                ],
-                answer: 2,
-                explanation: `분자를 유리화합니다.<br><br>
-                \\(\\displaystyle \\lim_{x \\to \\infty} \\frac{x^2 + 6x + 1 - x^2}{\\sqrt{x^2 + 6x + 1} + x}\\)<br><br>
-                \\(= \\displaystyle \\lim_{x \\to \\infty} \\frac{6x + 1}{\\sqrt{x^2 + 6x + 1} + x}\\)<br><br>
-                \\(x\\)로 나누면: \\(\\displaystyle \\lim_{x \\to \\infty} \\frac{6 + \\frac{1}{x}}{\\sqrt{1 + \\frac{6}{x} + \\frac{1}{x^2}} + 1} = \\frac{6}{2} = 3\\)`
-            },
-            {
-                step: 6,
-                difficulty: "medium",
-                question: `\\(\\displaystyle p = \\lim_{x \\to 1} \\frac{2 - \\sqrt{x+3}}{x - 1}\\), \\(\\displaystyle q = \\lim_{x \\to \\infty} \\left(\\sqrt{x^2 + 8x} - x\\right)\\)일 때, \\(p + q\\)의 값은?`,
-                options: [
-                    `\\(\\frac{15}{4}\\)`,
-                    `\\(\\frac{17}{4}\\)`,
-                    `\\(-\\frac{15}{4}\\)`,
-                    `\\(\\frac{13}{4}\\)`
-                ],
-                answer: 0,
-                explanation: `\\(p\\): 유리화하면 \\(\\displaystyle \\lim_{x \\to 1} \\frac{-(x-1)}{(x-1)(2 + \\sqrt{x+3})} = \\frac{-1}{4} = -\\frac{1}{4}\\)<br><br>
-                \\(q\\): 유리화하면 \\(\\displaystyle \\lim_{x \\to \\infty} \\frac{8x}{\\sqrt{x^2+8x}+x} = \\frac{8}{2} = 4\\)<br><br>
-                따라서 \\(p + q = -\\frac{1}{4} + 4 = \\frac{15}{4}\\)`
-            },
-            {
-                step: 7,
-                difficulty: "medium",
-                question: `\\(\\displaystyle \\lim_{x \\to \\infty} \\left(\\sqrt{4x^2 + 3x} - 2x\\right)\\)의 값을 구하시오.`,
-                options: [
-                    `\\(\\frac{1}{4}\\)`,
-                    `\\(\\frac{3}{4}\\)`,
-                    `\\(\\frac{3}{2}\\)`,
-                    `\\(3\\)`
-                ],
-                answer: 1,
-                explanation: `분자를 유리화합니다.<br><br>
-                \\(\\displaystyle \\lim_{x \\to \\infty} \\frac{4x^2 + 3x - 4x^2}{\\sqrt{4x^2 + 3x} + 2x}\\)<br><br>
-                \\(= \\displaystyle \\lim_{x \\to \\infty} \\frac{3x}{\\sqrt{4x^2 + 3x} + 2x}\\)<br><br>
-                \\(x\\)로 나누면: \\(\\displaystyle \\lim_{x \\to \\infty} \\frac{3}{\\sqrt{4 + \\frac{3}{x}} + 2} = \\frac{3}{2+2} = \\frac{3}{4}\\)`
-            },
-            {
-                step: 8,
-                difficulty: "hard",
-                question: `\\(\\displaystyle p = \\lim_{x \\to 6} \\frac{1 - \\sqrt{x-5}}{x - 6}\\), \\(\\displaystyle q = \\lim_{x \\to \\infty} \\left(\\sqrt{9x^2 + 6x} - 3x\\right)\\)일 때, \\(6p + q\\)의 값은?`,
-                options: [
-                    `\\(-2\\)`,
-                    `\\(-1\\)`,
-                    `\\(0\\)`,
-                    `\\(1\\)`
-                ],
-                answer: 0,
-                explanation: `\\(p\\): \\(\\displaystyle \\lim_{x \\to 6} \\frac{1-(x-5)}{(x-6)(1+\\sqrt{x-5})} = \\frac{-1}{2} = -\\frac{1}{2}\\)<br><br>
-                \\(q\\): \\(\\displaystyle \\lim_{x \\to \\infty} \\frac{9x^2+6x-9x^2}{\\sqrt{9x^2+6x}+3x} = \\frac{6x}{x(\\sqrt{9+\\frac{6}{x}}+3)} = \\frac{6}{6} = 1\\)<br><br>
-                따라서 \\(6p + q = 6 \\cdot (-\\frac{1}{2}) + 1 = -3 + 1 = -2\\)`
-            },
-            {
-                step: 9,
-                difficulty: "hard",
-                question: `\\(\\displaystyle \\lim_{x \\to \\infty} \\left(\\sqrt{x^2 + ax} - x\\right) = 3\\)일 때, 상수 \\(a\\)의 값을 구하시오.`,
-                options: [
-                    `\\(3\\)`,
-                    `\\(4\\)`,
-                    `\\(5\\)`,
-                    `\\(6\\)`
-                ],
-                answer: 3,
-                explanation: `유리화하면:<br><br>
-                \\(\\displaystyle \\lim_{x \\to \\infty} \\frac{x^2 + ax - x^2}{\\sqrt{x^2 + ax} + x} = \\lim_{x \\to \\infty} \\frac{ax}{\\sqrt{x^2 + ax} + x}\\)<br><br>
-                \\(x\\)로 나누면: \\(\\displaystyle \\lim_{x \\to \\infty} \\frac{a}{\\sqrt{1 + \\frac{a}{x}} + 1} = \\frac{a}{2}\\)<br><br>
-                \\(\\frac{a}{2} = 3\\)이므로 \\(a = 6\\)`
-            },
-            {
-                step: 10,
-                difficulty: "hard",
-                question: `\\(\\displaystyle p = \\lim_{x \\to 3} \\frac{1 - \\sqrt{x-2}}{x - 3}\\), \\(\\displaystyle q = \\lim_{x \\to \\infty} \\left(\\sqrt{x^2 + 2x} - x\\right)\\)일 때, \\(2p + q\\)의 값은?<br><br><em>(원본 문제)</em>`,
-                options: [
-                    `\\(-1\\)`,
-                    `\\(0\\)`,
-                    `\\(1\\)`,
-                    `\\(2\\)`
-                ],
-                answer: 1,
-                explanation: `\\(p\\): 분자를 유리화하면<br>
-                \\(\\displaystyle \\lim_{x \\to 3} \\frac{1-(x-2)}{(x-3)(1+\\sqrt{x-2})} = \\lim_{x \\to 3} \\frac{-(x-3)}{(x-3)(1+\\sqrt{x-2})} = -\\frac{1}{2}\\)<br><br>
-                \\(q\\): 유리화하면<br>
-                \\(\\displaystyle \\lim_{x \\to \\infty} \\frac{2x}{\\sqrt{x^2+2x}+x} = \\frac{2}{2} = 1\\)<br><br>
-                따라서 \\(2p + q = 2 \\cdot (-\\frac{1}{2}) + 1 = -1 + 1 = 0\\)`
-            }
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzB5ALdepM0Tu4II9BeHGDAdaC0qd2OXJp6Ofubwjc2FZ5f1aChz9ZCb1lBxkp12Xy2/exec';
+        let currentQuestionIndex = 0, userName = "", userAnswers = [];
+
+        const questions = [
+            { q: "$\\displaystyle\\lim_{x \\to 3} \\frac{1 - \\sqrt{x-2}}{x-3}$에서 $x=3$을 대입하면?", options: ["$\\frac{0}{0}$ 꼴", "$\\frac{1}{0}$ 꼴", "$0$", "$1$"], ans: "$\\frac{0}{0}$ 꼴", exp: "분자: $1-\\sqrt{1}=0$, 분모: $3-3=0$이므로 $\\frac{0}{0}$ 꼴입니다." },
+            { q: "$\\frac{1 - \\sqrt{x-2}}{x-3}$를 유리화하려면 분자, 분모에 무엇을 곱하나요?", options: ["$1 + \\sqrt{x-2}$", "$1 - \\sqrt{x-2}$", "$x - 3$", "$\\sqrt{x-2}$"], ans: "$1 + \\sqrt{x-2}$", exp: "$1-\\sqrt{A}$를 없애려면 $1+\\sqrt{A}$를 곱합니다." },
+            { q: "유리화 후 분자 $(1-\\sqrt{x-2})(1+\\sqrt{x-2})$를 정리하면?", options: ["$1-(x-2) = 3-x$", "$1+(x-2) = x-1$", "$(x-2)-1 = x-3$", "$x-2$"], ans: "$1-(x-2) = 3-x$", exp: "$(1)^2 - (\\sqrt{x-2})^2 = 1 - (x-2) = 3-x$" },
+            { q: "$\\frac{3-x}{(x-3)(1+\\sqrt{x-2})}$에서 $3-x = -(x-3)$이므로 약분하면?", options: ["$\\frac{-1}{1+\\sqrt{x-2}}$", "$\\frac{1}{1+\\sqrt{x-2}}$", "$\\frac{-1}{1-\\sqrt{x-2}}$", "$\\frac{1}{x-3}$"], ans: "$\\frac{-1}{1+\\sqrt{x-2}}$", exp: "$\\frac{-(x-3)}{(x-3)(1+\\sqrt{x-2})} = \\frac{-1}{1+\\sqrt{x-2}}$" },
+            { q: "$x \\to 3$일 때 $\\frac{-1}{1+\\sqrt{x-2}}$의 극한값 $p$는?", options: ["$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$-1$", "$1$"], ans: "$-\\frac{1}{2}$", exp: "$\\frac{-1}{1+\\sqrt{1}} = \\frac{-1}{1+1} = -\\frac{1}{2}$" },
+            { q: "$\\displaystyle\\lim_{x \\to \\infty} (\\sqrt{x^2+2x} - x)$를 유리화하려면 분자, 분모에 무엇을 곱하나요?", options: ["$\\sqrt{x^2+2x} + x$", "$\\sqrt{x^2+2x} - x$", "$x^2 + 2x$", "$x$"], ans: "$\\sqrt{x^2+2x} + x$", exp: "$\\sqrt{A} - B$를 없애려면 $\\sqrt{A} + B$를 곱합니다." },
+            { q: "유리화 후 분자 $(x^2+2x) - x^2$를 정리하면?", options: ["$2x$", "$x^2$", "$2x^2$", "$x$"], ans: "$2x$", exp: "$x^2 + 2x - x^2 = 2x$" },
+            { q: "$\\frac{2x}{\\sqrt{x^2+2x} + x}$에서 분자, 분모를 $x$로 나누면? ($x>0$)", options: ["$\\frac{2}{\\sqrt{1+2/x} + 1}$", "$\\frac{2}{\\sqrt{x+2} + 1}$", "$\\frac{2x}{\\sqrt{1+2/x} + 1}$", "$\\frac{2}{x + 1}$"], ans: "$\\frac{2}{\\sqrt{1+2/x} + 1}$", exp: "$\\frac{2x/x}{\\sqrt{x^2+2x}/x + x/x} = \\frac{2}{\\sqrt{1+2/x} + 1}$" },
+            { q: "$x \\to \\infty$일 때 $\\frac{2}{\\sqrt{1+2/x} + 1}$의 극한값 $q$는?", options: ["$1$", "$2$", "$\\frac{1}{2}$", "$0$"], ans: "$1$", exp: "$\\frac{2}{\\sqrt{1+0} + 1} = \\frac{2}{1+1} = 1$" },
+            { q: "**[심화]** $p = -\\frac{1}{2}$, $q = 1$일 때 $2p + q$의 값은?", options: ["$0$", "$1$", "$-1$", "$2$"], ans: "$0$", exp: "$2 \\times (-\\frac{1}{2}) + 1 = -1 + 1 = 0$" }
         ];
 
-        let currentQuestion = 0;
-        let score = 0;
-        let answered = false;
-
-        function renderQuestion() {
-            const quiz = quizData[currentQuestion];
-            const container = document.getElementById('quizContainer');
-
-            let difficultyClass = quiz.difficulty;
-            let difficultyText = quiz.difficulty === 'easy' ? '기초' : quiz.difficulty === 'medium' ? '표준' : '심화';
-
-            container.innerHTML = `
-                <span class="step-badge">STEP ${quiz.step}</span>
-                <span class="difficulty ${difficultyClass}">${difficultyText}</span>
-                <div class="question">${quiz.question}</div>
-                <div class="options">
-                    ${quiz.options.map((opt, i) => `
-                        <div class="option" onclick="selectOption(${i})" data-index="${i}">
-                            <span class="option-label">${String.fromCharCode(65 + i)}</span>
-                            <span>${opt}</span>
-                        </div>
-                    `).join('')}
-                </div>
-                <div class="explanation" id="explanation">
-                    <h4>풀이</h4>
-                    <p>${quiz.explanation}</p>
-                </div>
-                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>
-                    ${currentQuestion < quizData.length - 1 ? '다음 문제' : '결과 보기'}
-                </button>
-            `;
-
-            MathJax.typesetPromise();
-            updateProgress();
-            answered = false;
-        }
-
-        function selectOption(index) {
-            if (answered) return;
-            answered = true;
-
-            const quiz = quizData[currentQuestion];
-            const options = document.querySelectorAll('.option');
-
-            options.forEach((opt, i) => {
-                opt.style.pointerEvents = 'none';
-                if (i === quiz.answer) {
-                    opt.classList.add('correct');
-                } else if (i === index) {
-                    opt.classList.add('incorrect');
-                }
-            });
-
-            if (index === quiz.answer) {
-                score++;
-            }
-
-            document.getElementById('explanation').classList.add('show');
-            document.getElementById('nextBtn').disabled = false;
-            MathJax.typesetPromise();
-        }
-
-        function nextQuestion() {
-            currentQuestion++;
-            if (currentQuestion < quizData.length) {
-                renderQuestion();
-            } else {
-                showResult();
-            }
-        }
-
-        function updateProgress() {
-            const progress = ((currentQuestion) / quizData.length) * 100;
-            document.getElementById('progressBar').style.width = progress + '%';
-            document.getElementById('currentStep').textContent = currentQuestion + 1;
-        }
-
-        function showResult() {
-            document.getElementById('quizContainer').classList.add('hidden');
-            document.getElementById('resultContainer').classList.remove('hidden');
-            document.getElementById('score').textContent = score;
-
-            let message, details;
-            if (score === 10) {
-                message = '완벽합니다! 🎉';
-                details = '극한 유리화를 완벽하게 이해하고 계시네요!';
-            } else if (score >= 8) {
-                message = '훌륭합니다! 👏';
-                details = '거의 다 맞추셨어요. 조금만 더 연습하면 완벽해질 거예요!';
-            } else if (score >= 6) {
-                message = '잘하셨습니다! 👍';
-                details = '기본기는 탄탄해요. 틀린 문제를 복습해보세요.';
-            } else if (score >= 4) {
-                message = '노력이 필요해요 💪';
-                details = '유리화 공식을 다시 한번 복습해보세요.';
-            } else {
-                message = '다시 도전해보세요! 📚';
-                details = '유리화의 기본 원리부터 차근차근 학습해보세요.';
-            }
-
-            document.getElementById('resultMessage').textContent = message;
-            document.getElementById('resultDetails').textContent = details;
-        }
-
-        function restartQuiz() {
-            currentQuestion = 0;
-            score = 0;
-            document.getElementById('quizContainer').classList.remove('hidden');
-            document.getElementById('resultContainer').classList.add('hidden');
-            renderQuestion();
-        }
-
-        // Initialize
-        renderQuestion();
+        userAnswers = new Array(questions.length).fill(null);
+        function renderMath(element) { renderMathInElement(element || document.body, { delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}], throwOnError: false }); }
+        function showPage(id) { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+        function startQuiz() { userName = document.getElementById('username-input').value.trim(); if (!userName) return alert("이름을 입력해주세요!"); showPage('page-quiz'); loadQuestion(); }
+        function loadQuestion() { const q = questions[currentQuestionIndex]; document.getElementById('current-q-number').textContent = currentQuestionIndex + 1; document.getElementById('question-text').innerHTML = q.q; document.getElementById('progress-bar').style.width = `${(currentQuestionIndex / questions.length) * 100}%`; const optContainer = document.getElementById('options-container'), prevBtn = document.getElementById('prev-btn'), submitBtn = document.getElementById('submit-btn'), nextBtn = document.getElementById('next-btn'), feedbackDiv = document.getElementById('feedback'); optContainer.innerHTML = ''; const existingAnswer = userAnswers[currentQuestionIndex]; q.options.forEach(opt => { const label = document.createElement('label'); label.className = "option-label block p-4 bg-white border border-slate-200 rounded-xl shadow-sm"; const isChecked = existingAnswer && existingAnswer.selected === opt; label.innerHTML = `<div class="flex items-center"><input type="radio" name="quiz-opt" value="${opt}" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500 mr-3" ${isChecked ? 'checked' : ''} ${existingAnswer ? 'disabled' : ''}><span class="text-lg ${existingAnswer ? 'text-slate-600' : ''}">${opt}</span></div>`; optContainer.appendChild(label); }); prevBtn.classList.toggle('hidden', currentQuestionIndex === 0); if (existingAnswer) { showFeedbackUI(existingAnswer.isCorrect, q.ans, q.exp); submitBtn.classList.add('hidden'); nextBtn.classList.remove('hidden'); } else { feedbackDiv.classList.add('hidden'); submitBtn.classList.remove('hidden'); nextBtn.classList.add('hidden'); } renderMath(document.getElementById('question-area')); }
+        function showFeedbackUI(isCorrect, ans, exp) { const fb = document.getElementById('feedback'); fb.classList.remove('hidden'); fb.className = `mt-6 p-5 rounded-xl text-white shadow-lg ${isCorrect ? 'bg-emerald-500' : 'bg-rose-500'}`; fb.innerHTML = `<div class="flex items-center mb-2"><span class="text-2xl mr-2">${isCorrect ? '🎉' : '❌'}</span><span class="text-lg font-bold">${isCorrect ? "정답입니다!" : "아쉽네요."}</span></div>${!isCorrect ? `<div class="mb-2">정답: <strong>${ans}</strong></div>` : ''}<div class="text-sm font-normal opacity-90 border-t border-white/20 pt-2 mt-2 leading-relaxed">${exp}</div>`; renderMath(fb); }
+        function submitAnswer() { const selected = document.querySelector('input[name="quiz-opt"]:checked'); if (!selected) return alert("보기를 선택해주세요!"); const q = questions[currentQuestionIndex]; const clean = (s) => s.replace(/\s/g, ''); const isCorrect = clean(selected.value) === clean(q.ans); userAnswers[currentQuestionIndex] = { selected: selected.value, isCorrect: isCorrect }; showFeedbackUI(isCorrect, q.ans, q.exp); document.querySelectorAll('input[name="quiz-opt"]').forEach(r => r.disabled = true); document.getElementById('submit-btn').classList.add('hidden'); document.getElementById('next-btn').classList.remove('hidden'); }
+        function prevQuestion() { if (currentQuestionIndex > 0) { currentQuestionIndex--; loadQuestion(); } }
+        function nextQuestion() { currentQuestionIndex++; if (currentQuestionIndex < questions.length) { loadQuestion(); } else { finishQuiz(); } }
+        function finishQuiz() { showPage('page-results'); const finalScore = userAnswers.filter(a => a && a.isCorrect).length; const scoreDisplay = document.getElementById('final-score'); let currentDisplayScore = 0; const interval = setInterval(() => { if (currentDisplayScore >= finalScore) { clearInterval(interval); scoreDisplay.textContent = finalScore; } else { currentDisplayScore++; scoreDisplay.textContent = currentDisplayScore; } }, 100); if(finalScore === 0) scoreDisplay.textContent = 0; sendResult(finalScore); }
+        function sendResult(finalScore) { const status = document.getElementById('upload-status'); const data = { name: userName, score: finalScore, quizTitle: "2513-유리화극한", date: new Date().toLocaleString() }; fetch(GOOGLE_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) }).then(() => { status.textContent = "결과가 안전하게 저장되었습니다."; status.classList.replace('text-slate-500', 'text-emerald-600'); }).catch(() => { status.textContent = "결과 저장에 실패했습니다."; status.classList.replace('text-slate-500', 'text-rose-600'); }); }
+        window.onload = () => renderMath();
     </script>
 </body>
 </html>
